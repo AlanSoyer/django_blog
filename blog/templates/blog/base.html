@@ -17,6 +17,12 @@
         .article-title {
             margin-top: 0;
         }
+        a:hover {
+            text-decoration: none;
+        }
+        .article-title a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -30,6 +36,13 @@
             <ul class="nav navbar-nav">
                 <li><a href="{% url 'home' %}">Главная</a></li>
                 <li><a href="{% url 'about' %}">О сайте</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'me' %}">{{ user.username }}</a></li>
+                    <li><a href="{% url 'logout' %}">Выйти</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Войти</a></li>
+                    <li><a href="{% url 'register' %}">Регистрация</a></li>
+                {% endif %}
             </ul>
         </div>
     </div>
