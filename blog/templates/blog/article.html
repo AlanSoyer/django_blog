@@ -1,0 +1,12 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ article.title }}</h1>
+<p><strong>Автор:</strong> {{ article.user.username }}</p>
+<hr>
+<p>{{ article.text|linebreaks }}</p>
+<hr>
+<a href="{% url 'home' %}" class="btn btn-default">← Назад к статьям</a>
+{% endblock %}
