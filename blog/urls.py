@@ -9,4 +9,5 @@ urlpatterns = [
     path('register/', views.registerPage, name='register'),
     path('me/', views.me, name='me'),
     path('logout/', views.doLogout, name='logout'),
+    path('delete_comment/<int:comment_id>/', views.delete_comment, name='delete_comment'),
 ]

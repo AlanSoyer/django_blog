@@ -2,7 +2,9 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator, validate_email
-from django.forms import PasswordInput, ModelForm
+from django.forms import ModelForm, PasswordInput
+from .models import Comment
+
 
 class LoginForm(forms.Form):
     username = forms.CharField(required=True, label='Username')
@@ -26,7 +28,6 @@ class RegisterForm(ModelForm):
     )
 
     email = forms.CharField(min_length=3, required=True, label='Email')
-
     password = forms.CharField(widget=forms.PasswordInput(), required=True, label='Пароль')
     password_confirm = forms.CharField(widget=forms.PasswordInput(), required=True, label='Повторите пароль')
 
@@ -48,3 +49,9 @@ class RegisterForm(ModelForm):
             raise forms.ValidationError({'email': "Email не является валидным адресом"})
 
         return cleaned_data
+
+
+class CommentForm(ModelForm):
+    class Meta:
+        model = Comment
+        fields = ['name', 'comment']

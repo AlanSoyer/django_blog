@@ -3,10 +3,52 @@
 {% block title %}{{ article.title }}{% endblock %}
 
 {% block content %}
-<h1>{{ article.title }}</h1>
-<p><strong>Автор:</strong> {{ article.user.username }}</p>
-<hr>
-<p>{{ article.text|linebreaks }}</p>
-<hr>
-<a href="{% url 'home' %}" class="btn btn-default">← Назад к статьям</a>
+<div class="container">
+    <h1>{{ article.title }}</h1>
+    <p><strong>Автор:</strong> {{ article.user.username }}</p>
+    <hr>
+    <p>{{ article.text|linebreaks }}</p>
+    <hr>
+
+    <h3>Комментарии</h3>
+    {% for comment in comments %}
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <strong>{{ comment.name }}</strong>
+            <span class="text-muted" style="float: right;">{{ comment.created_on|timesince }} назад</span>
+            <p style="margin-top: 10px;">{{ comment.comment }}</p>
+            
+            {% if user.is_authenticated and user.username == comment.name %}
+                <hr>
+                <a href="{% url 'delete_comment' comment.id %}" class="text-danger" onclick="return confirm('Удалить комментарий?');">Удалить комментарий</a>
+            {% endif %}
+        </div>
+    </div>
+{% empty %}
+    <p>Пока нет комментариев. Будьте первым!</p>
+{% endfor %}
+
+    <hr>
+
+    <h4>Оставить комментарий</h4>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Ваше имя:</label>
+            {% if user.is_authenticated %}
+                <input type="text" name="name" class="form-control" value="{{ user.username }}" readonly>
+            {% else %}
+                <input type="text" name="name" class="form-control" required>
+            {% endif %}
+        </div>
+        <div class="form-group">
+            <label>Комментарий:</label>
+            <textarea name="comment" class="form-control" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Добавить комментарий</button>
+    </form>
+
+    <br>
+    <a href="{% url 'home' %}" class="btn btn-default">← Назад к статьям</a>
+</div>
 {% endblock %}
